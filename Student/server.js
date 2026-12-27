@@ -28,7 +28,7 @@ app.get("/", (req, res) => {
 
 
 // Student Routes import
-app.use("/api/student", require("../routes/studentRoutes"));
+app.use("/api/student", require("./routes/studentRoutes"));
 
 // Server start
 
