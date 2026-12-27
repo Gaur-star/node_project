@@ -1,0 +1,23 @@
+const express = require("express");
+const router = express.Router();
+
+const student = require("../models/Student");
+
+// add student
+
+router.post("/", async(req, res) => {
+    try{
+        const student = new Student(req.body);
+        await student.save();
+        req.status(201).json({ message: "student added succesfully" ,
+            data: student
+        });
+        }catch(error){
+            req.status(400).json({
+                message: error.message
+            });
+        }
+    }
+);
+
+module.exports = router;
