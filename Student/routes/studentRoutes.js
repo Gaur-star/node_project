@@ -20,4 +20,17 @@ router.post("/", async(req, res) => {
     }
 );
 
+// display all student list
+
+router.get("/", async(req, res) => {
+    try{
+        const student = await Student.find();
+        res.status(200).json( student );
+    }catch(error){
+        res.status(400).json({ message: error.message });
+    }
+});
+
+
+
 module.exports = router;
